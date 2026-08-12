@@ -41,6 +41,11 @@
   }
   </script>
 
+  <script
+    type="module"
+    src="https://cdn.perxona.ai/asia/prod/latest/widget/entry/index.js"
+  ></script>
+
   <style>
     :root {
       --accent: #3348db;
@@ -468,6 +473,73 @@
       font: .76rem/1.65 Consolas, monospace;
     }
 
+    .agent-section {
+      overflow: hidden;
+      padding-block: clamp(92px, 12vw, 176px);
+      background: #cbd1ff;
+      color: var(--ink);
+    }
+    .agent-section .eyebrow { color: #3d4267; }
+    .agent-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(260px, 4fr);
+      gap: clamp(32px, 6vw, 92px);
+      align-items: end;
+      margin-bottom: clamp(42px, 6vw, 78px);
+    }
+    .agent-intro h2 {
+      max-width: 950px;
+      margin: 0;
+      font-size: clamp(3.25rem, 8vw, 8.5rem);
+      font-weight: 950;
+      letter-spacing: -.075em;
+      line-height: .9;
+    }
+    .agent-intro h2 span { display: block; color: var(--accent); }
+    .agent-copy { margin: 0; color: #343852; font-size: clamp(1rem, 1.45vw, 1.2rem); }
+    .agent-frame {
+      border: 1px solid var(--ink);
+      background: var(--white);
+    }
+    .agent-frame-head {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+    .agent-live { display: inline-flex; align-items: center; gap: 8px; }
+    .agent-live::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #91ff77;
+    }
+    sv-agent {
+      display: block;
+      width: 100%;
+      height: min(760px, 78dvh);
+      min-height: 600px;
+      background: var(--white);
+    }
+    .agent-help {
+      margin: 0;
+      padding: 12px 16px;
+      border-top: 1px solid var(--ink);
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
     .skills { background: var(--paper-alt); }
     .skill-stage {
       position: relative;
@@ -601,6 +673,7 @@
       .project-spread:nth-child(odd) .project-copy { order: initial; }
       .project-visual { min-height: 390px; }
       .about-grid { grid-template-columns: 1fr; }
+      .agent-intro { grid-template-columns: 1fr; }
       .capabilities { grid-template-columns: 1fr 1fr; }
       .career-layout { grid-template-columns: 1fr; }
       .career-aside { position: static; }
@@ -626,6 +699,8 @@
       .project-visual { min-height: 310px; }
       .prompt-window { inset: 23% 5% 8%; }
       .prompt-window div { padding: 12px; font-size: .62rem; }
+      .agent-frame-head { align-items: flex-start; flex-direction: column; gap: 2px; padding-block: 12px; }
+      sv-agent { height: 680px; min-height: 560px; }
       .skill-stage { min-height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding-block: 14px; }
       .skill-word { position: static; min-height: 110px; padding: 18px 8px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--line); }
       .skill-word:nth-child(odd) { border-right: 1px solid var(--line); }
@@ -638,6 +713,7 @@
 
     @media (max-width: 420px) {
       .display { font-size: clamp(2.75rem, 12.8vw, 3rem); }
+      .agent-intro h2 { font-size: clamp(2.9rem, 13.4vw, 3.2rem); }
       .contact h2 { font-size: clamp(3rem, 13vw, 3.25rem); }
       .hero-actions, .contact-actions { flex-direction: column; }
       .button { width: 100%; }
@@ -667,6 +743,7 @@
       <div class="nav-links">
         <a href="#work">專案</a>
         <a href="#about">關於</a>
+        <a href="#ai-agent">AI 分身</a>
         <a href="#skills">技能</a>
         <a href="#experience">經歷</a>
         <a class="nav-cta" href="#contact">聯絡 Wei</a>
@@ -794,6 +871,33 @@
             <p>專案工作則把這套思考帶到工程現場：面對技術手冊的檢索與權限、歌曲紀錄中的推薦規律，或 LLM 測試的版本一致性，我會先找出真正影響可靠度的環節，再選擇足夠、清楚的實作方式。</p>
             <div class="about-note">CURRENT FOCUS → RAG SYSTEMS / BACKEND QUALITY / EVALUATION WORKFLOW</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-agent" class="agent-section" aria-labelledby="agent-title">
+      <div class="wrap">
+        <div class="agent-intro" data-reveal>
+          <div>
+            <p class="eyebrow">AI Profile / Perxona</p>
+            <h2 id="agent-title">和我的 AI 分身<span>聊聊。</span></h2>
+          </div>
+          <p class="agent-copy">想快速了解我的專案、研究背景或技術選擇？直接向 AI 分身提問，從履歷之外認識我的思考方式。</p>
+        </div>
+
+        <div class="agent-frame">
+          <div class="agent-frame-head" aria-hidden="true">
+            <span class="agent-live">Wei Lu / AI profile online</span>
+            <span>Powered by Perxona</span>
+          </div>
+          <sv-agent
+            agentProfileId="01KZTWJ3SPAQJXMM8DBGJVE5VE"
+            presentationMode="embedded"
+            apiKey="f7a82187-1d2b-4a1b-a8cd-6be69962b259"
+            aria-label="與魏路的 AI 分身對話"
+          ></sv-agent>
+          <p class="agent-help">若小工具未顯示，請確認瀏覽器允許第三方 JavaScript，或重新整理頁面。</p>
+          <noscript><p class="agent-help">此 AI 分身需要啟用 JavaScript 才能使用。</p></noscript>
         </div>
       </div>
     </section>
