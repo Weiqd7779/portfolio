@@ -525,11 +525,17 @@
       border-radius: 50%;
       background: #91ff77;
     }
+    .agent-widget-shell {
+      height: min(760px, 78dvh);
+      min-height: 600px;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+    }
     sv-agent {
       display: block;
       width: 100%;
-      height: min(760px, 78dvh);
-      min-height: 600px;
+      height: 100%;
       background: var(--white);
     }
     .agent-help {
@@ -700,7 +706,7 @@
       .prompt-window { inset: 23% 5% 8%; }
       .prompt-window div { padding: 12px; font-size: .62rem; }
       .agent-frame-head { align-items: flex-start; flex-direction: column; gap: 2px; padding-block: 12px; }
-      sv-agent { height: 680px; min-height: 560px; }
+      .agent-widget-shell { height: 680px; min-height: 560px; }
       .skill-stage { min-height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding-block: 14px; }
       .skill-word { position: static; min-height: 110px; padding: 18px 8px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--line); }
       .skill-word:nth-child(odd) { border-right: 1px solid var(--line); }
@@ -890,12 +896,16 @@
             <span class="agent-live">Wei Lu / AI profile online</span>
             <span>Powered by Perxona</span>
           </div>
-          <sv-agent
-            agentProfileId="01KZTWJ3SPAQJXMM8DBGJVE5VE"
-            presentationMode="embedded"
-            apiKey="67f1ec4e-b652-4bfa-b986-4f8094ad483a"
-            aria-label="與魏路的 AI 分身對話"
-          ></sv-agent>
+          <div class="agent-widget-shell">
+            <sv-agent
+              agentProfileId="01KZTWJ3SPAQJXMM8DBGJVE5VE"
+              presentationMode="embedded"
+              displayMode="fullPresentation"
+              conversationMode="inputText"
+              apiKey="67f1ec4e-b652-4bfa-b986-4f8094ad483a"
+              aria-label="與魏路的 AI 分身對話"
+            ></sv-agent>
+          </div>
           <p class="agent-help">若小工具未顯示，請確認瀏覽器允許第三方 JavaScript，或重新整理頁面。</p>
           <noscript><p class="agent-help">此 AI 分身需要啟用 JavaScript 才能使用。</p></noscript>
         </div>
