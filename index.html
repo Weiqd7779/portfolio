@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+
+  <title>魏路 Wei Lu｜AI 與後端工程作品集</title>
+  <meta name="description" content="魏路的求職作品集：資訊工程碩士，專注 Python、RAG、FastAPI 與量子機器學習。收錄技術手冊聊天機器人、音樂序列預測及 Prompt 測試平台。">
+  <!-- 部署後請加入正式網址：<link rel="canonical" href="https://your-domain.example/"> -->
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="魏路 Wei Lu｜AI 與後端工程作品集">
+  <meta property="og:description" content="資訊工程碩士，專注 Python、RAG、FastAPI 與量子機器學習。查看專案、研究與完整履歷。">
+  <!-- 部署後請加入 og:url；有正式社群分享圖時再加入 og:image。 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233348db'/%3E%3Cpath d='M13 18h8l5 27h-8zm13 0h8l5 27h-8zm16 0h9l-8 27h-8z' fill='%23f3f0e8'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Wei Lu",
+    "alternateName": "魏路",
+    "jobTitle": "AI / Backend Engineer",
+    "description": "資訊工程碩士，具 Python 資料分析、RAG 應用與量子機器學習研究經驗。",
+    "email": "mailto:mederediary@outlook.com",
+    "telephone": "+886-963-927-233",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Taipei",
+      "addressCountry": "TW"
+    },
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "國立中興大學"},
+      {"@type": "CollegeOrUniversity", "name": "淡江大學"}
+    ],
+    "sameAs": [
+      "https://linkedin.com/in/weiweilulu",
+      "https://github.com/Weiqd7779"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --accent: #3348db;
+      --ink: #171717;
+      --muted: #5e5b55;
+      --paper: #f3f0e8;
+      --paper-alt: #e7e2d7;
+      --line: #aaa59b;
+      --white: #fffdf8;
+      --max: 1360px;
+      --sans: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-wrap: pretty;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+    button { color: inherit; font: inherit; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { margin-block: 0 1em; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .skip {
+      position: fixed;
+      top: 12px;
+      left: -9999px;
+      z-index: 100;
+      padding: 12px 18px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 800;
+    }
+    .skip:focus { left: 12px; }
+
+    .wrap {
+      width: min(calc(100% - clamp(32px, 7vw, 104px)), var(--max));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 34px; border-top: 2px solid currentColor; }
+
+    .display {
+      margin: 0;
+      font-size: clamp(3.25rem, 8vw, 8.5rem);
+      font-weight: 900;
+      letter-spacing: -.075em;
+      line-height: .91;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 480px);
+      gap: 56px;
+      align-items: end;
+      margin-bottom: clamp(48px, 7vw, 92px);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2.8rem, 6.6vw, 7rem);
+      font-weight: 900;
+      letter-spacing: -.068em;
+      line-height: .94;
+    }
+    .section-lede { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.2rem); }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 20px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      font-size: .9rem;
+      font-weight: 850;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color .25s ease, color .25s ease, transform .25s var(--ease);
+    }
+    .button:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+    .button--ghost { background: transparent; color: var(--ink); }
+    .button--ghost:hover { color: var(--white); }
+    .button svg { width: 18px; height: 18px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      flex: 0 0 auto;
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .02em;
+      line-height: 1.15;
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+    .nav-links a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 10px 13px;
+      font-size: .78rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links .nav-cta { margin-left: 8px; padding-inline: 18px; background: var(--ink); color: var(--white); }
+    .nav-links .nav-cta:hover { background: var(--accent); color: var(--white); }
+
+    .hero {
+      min-height: calc(100dvh - 72px);
+      display: grid;
+      grid-template-columns: minmax(280px, 4.7fr) minmax(0, 7.3fr);
+      gap: clamp(34px, 5vw, 76px);
+      align-items: stretch;
+      padding-block: clamp(42px, 7vh, 84px);
+    }
+    .hero-art {
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      isolation: isolate;
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, transparent calc(25% - 1px), #454545 25%, transparent calc(25% + 1px), transparent calc(50% - 1px), #454545 50%, transparent calc(50% + 1px), transparent calc(75% - 1px), #454545 75%, transparent calc(75% + 1px)),
+        linear-gradient(transparent calc(25% - 1px), #454545 25%, transparent calc(25% + 1px), transparent calc(50% - 1px), #454545 50%, transparent calc(50% + 1px), transparent calc(75% - 1px), #454545 75%, transparent calc(75% + 1px));
+      opacity: .52;
+    }
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      right: -15%;
+      bottom: 14%;
+      z-index: -1;
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .artifact-top, .artifact-bottom {
+      position: absolute;
+      right: 22px;
+      left: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .artifact-top { top: 20px; }
+    .artifact-bottom { bottom: 20px; }
+    .artifact-core {
+      position: absolute;
+      inset: 23% 10% auto;
+      font-size: clamp(5.5rem, 12vw, 11rem);
+      font-weight: 900;
+      letter-spacing: -.1em;
+      line-height: .75;
+    }
+    .artifact-core span { display: block; margin-left: 15%; color: var(--paper); }
+    .artifact-code {
+      position: absolute;
+      right: 26px;
+      bottom: 17%;
+      width: 58%;
+      padding-top: 12px;
+      border-top: 1px solid var(--white);
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: .72rem;
+      line-height: 1.75;
+    }
+    .artifact-code b { color: #bac2ff; }
+
+    .hero-copy { display: flex; min-width: 0; flex-direction: column; justify-content: space-between; }
+    .hero-copy h1 { max-width: 830px; }
+    .hero-copy h1 span { display: block; color: var(--accent); }
+    .hero-summary {
+      max-width: 700px;
+      margin: 34px 0 0;
+      font-size: clamp(1.1rem, 1.75vw, 1.45rem);
+      line-height: 1.55;
+    }
+    .hero-bottom { padding-top: 48px; }
+    .confidence {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .confidence span + span::before { content: "/"; margin-right: 22px; color: var(--line); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .marquee {
+      overflow: hidden;
+      padding: 24px 0 34px;
+      border-block: 1px solid var(--line);
+      color: var(--accent);
+      font-size: clamp(6.5rem, 18vw, 17rem);
+      font-weight: 950;
+      letter-spacing: -.09em;
+      line-height: .72;
+      white-space: nowrap;
+    }
+    .marquee span { display: block; transform: translateX(-3vw); }
+
+    .section { padding-block: clamp(92px, 12vw, 176px); }
+
+    .project-index { margin-bottom: clamp(64px, 8vw, 112px); }
+    .index-label {
+      margin: 0 0 14px;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .index-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      min-height: 70px;
+      border-top: 1px solid var(--line);
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+    }
+    .index-row:last-child { border-bottom: 1px solid var(--line); }
+    .index-row span { color: var(--muted); font-size: .76rem; font-weight: 800; }
+
+    .project-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+      gap: clamp(28px, 4vw, 64px);
+      align-items: center;
+      padding-block: clamp(54px, 7vw, 96px);
+      border-top: 1px solid var(--ink);
+    }
+    .project-spread:nth-child(odd) .project-visual { order: 2; }
+    .project-spread:nth-child(odd) .project-copy { order: 1; }
+    .project-visual {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--white);
+    }
+    .project-visual::after {
+      content: attr(data-number);
+      position: absolute;
+      right: -1vw;
+      bottom: -4vw;
+      color: var(--white);
+      font-size: clamp(10rem, 24vw, 23rem);
+      font-weight: 950;
+      letter-spacing: -.12em;
+      line-height: 1;
+      opacity: .13;
+    }
+    .project-visual--rag {
+      background:
+        radial-gradient(circle at 67% 50%, transparent 0 7%, var(--accent) 7.3% 12%, transparent 12.3%),
+        linear-gradient(135deg, var(--ink) 0 51%, var(--accent) 51% 72%, #c7cdfc 72%);
+    }
+    .project-visual--music {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 9%, rgba(255,255,255,.16) 9% 9.4%),
+        linear-gradient(155deg, #d9a829 0 34%, var(--ink) 34% 66%, var(--accent) 66%);
+    }
+    .project-visual--prompt {
+      background:
+        linear-gradient(90deg, transparent 49.7%, rgba(255,255,255,.4) 50%, transparent 50.3%),
+        linear-gradient(var(--accent) 0 38%, var(--ink) 38%);
+    }
+    .visual-label {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      z-index: 1;
+      max-width: 72%;
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.55;
+      text-transform: uppercase;
+    }
+    .visual-signal {
+      position: absolute;
+      right: 10%;
+      bottom: 13%;
+      left: 10%;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 36%;
+    }
+    .visual-signal i { display: block; background: var(--white); }
+    .visual-signal i:nth-child(1) { height: 22%; }
+    .visual-signal i:nth-child(2) { height: 58%; }
+    .visual-signal i:nth-child(3) { height: 36%; }
+    .visual-signal i:nth-child(4) { height: 92%; }
+    .visual-signal i:nth-child(5) { height: 68%; }
+    .visual-signal i:nth-child(6) { height: 46%; }
+    .visual-signal i:nth-child(7) { height: 78%; }
+    .prompt-window {
+      position: absolute;
+      inset: 18% 9% 10%;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid rgba(255,255,255,.75);
+      background: rgba(23,23,23,.22);
+    }
+    .prompt-window div { padding: 18px; font: .72rem/1.6 Consolas, monospace; }
+    .prompt-window div + div { border-left: 1px solid rgba(255,255,255,.75); }
+    .prompt-window b { display: block; margin-bottom: 24px; color: #d2d6ff; }
+
+    .project-copy h3 {
+      margin: 0 0 20px;
+      font-size: clamp(2.1rem, 4vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+    .project-copy > p { color: var(--muted); font-size: 1.02rem; }
+    .meta-list { margin-top: 34px; border-bottom: 1px solid var(--line); }
+    .meta-line {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 16px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+      font-size: .84rem;
+    }
+    .meta-line dt { font-size: .68rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .meta-line dd { margin: 0; }
+
+    .about { background: var(--ink); color: var(--white); }
+    .about .eyebrow, .about .section-lede { color: #c7c4bc; }
+    .about .eyebrow::before { border-color: var(--accent); }
+    .about .section-head h2 span { color: #9facff; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(48px, 9vw, 140px);
+      align-items: start;
+    }
+    .about-statement {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.2vw, 3.25rem);
+      font-weight: 750;
+      letter-spacing: -.035em;
+      line-height: 1.25;
+    }
+    .about-copy p { color: #d5d2ca; font-size: 1.05rem; }
+    .about-note {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid #555;
+      color: #a9b3ff;
+      font: .76rem/1.65 Consolas, monospace;
+    }
+
+    .skills { background: var(--paper-alt); }
+    .skill-stage {
+      position: relative;
+      min-height: 420px;
+      margin-top: clamp(48px, 7vw, 92px);
+      border-block: 1px solid var(--line);
+    }
+    .skill-word {
+      position: absolute;
+      font-size: clamp(1.15rem, 2.6vw, 2.4rem);
+      font-weight: 850;
+      letter-spacing: -.035em;
+      line-height: 1;
+    }
+    .skill-word small { display: block; margin-bottom: 8px; color: var(--muted); font-size: .62rem; letter-spacing: .12em; }
+    .skill-word:nth-child(1) { top: 13%; left: 2%; }
+    .skill-word:nth-child(2) { top: 58%; left: 18%; }
+    .skill-word:nth-child(3) { top: 25%; left: 43%; color: var(--accent); }
+    .skill-word:nth-child(4) { top: 67%; left: 59%; }
+    .skill-word:nth-child(5) { top: 14%; right: 2%; }
+    .skill-word:nth-child(6) { right: 8%; bottom: 9%; color: var(--accent); }
+
+    .capabilities {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--ink);
+    }
+    .capability {
+      min-height: 260px;
+      padding: clamp(24px, 3vw, 42px);
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    .capability span { color: var(--accent); font-size: .72rem; font-weight: 900; letter-spacing: .12em; }
+    .capability h3 { margin: 48px 0 14px; font-size: clamp(1.35rem, 2.3vw, 2rem); letter-spacing: -.04em; line-height: 1.08; }
+    .capability p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .career-layout {
+      display: grid;
+      grid-template-columns: minmax(230px, 4fr) minmax(0, 8fr);
+      gap: clamp(48px, 9vw, 140px);
+      align-items: start;
+    }
+    .career-aside { position: sticky; top: 118px; }
+    .career-aside h2 {
+      margin: 0;
+      font-size: clamp(3rem, 6.3vw, 6.8rem);
+      font-weight: 900;
+      letter-spacing: -.07em;
+      line-height: .92;
+    }
+    .career-aside p { max-width: 340px; margin-top: 28px; color: var(--muted); }
+    .timeline { border-top: 1px solid var(--ink); }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 28px;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-date { color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .06em; }
+    .timeline-item h3 { margin: 0 0 7px; font-size: clamp(1.2rem, 2.2vw, 1.7rem); line-height: 1.25; }
+    .timeline-item h3 span { color: var(--muted); font-size: .88rem; font-weight: 600; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .timeline-item a { overflow-wrap: anywhere; }
+
+    .contact { padding-block: clamp(100px, 13vw, 190px); background: var(--accent); color: var(--white); }
+    .contact .eyebrow { color: #e1e4ff; }
+    .contact .eyebrow::before { border-color: currentColor; }
+    .contact h2 {
+      max-width: 1100px;
+      margin: 0;
+      font-size: clamp(3.6rem, 9.5vw, 9.6rem);
+      font-weight: 950;
+      letter-spacing: -.08em;
+      line-height: .88;
+    }
+    .contact-intro { max-width: 650px; margin: 38px 0 34px; font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact .button { border-color: var(--white); background: var(--white); color: var(--ink); }
+    .contact .button:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .contact .button--ghost { background: transparent; color: var(--white); }
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: clamp(58px, 8vw, 110px);
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.6);
+    }
+    .contact-links span { display: block; margin-bottom: 8px; color: #d9ddff; font-size: .68rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-links a { overflow-wrap: anywhere; font-weight: 800; }
+
+    .site-footer { background: var(--ink); color: var(--white); }
+    .footer-inner {
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: .74rem;
+      letter-spacing: .06em;
+    }
+    .footer-inner p { margin: 0; }
+    .back-top { min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; text-decoration: none; }
+
+    [data-reveal] { opacity: 0; transform: translateY(18px); }
+    [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    @supports (animation-timeline: view()) {
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 8% cover 29%;
+      }
+      @keyframes reveal { from { opacity: 0; transform: translateY(18px); } }
+    }
+
+    @media (max-width: 980px) {
+      .section-head { grid-template-columns: 1fr; gap: 24px; }
+      .hero { grid-template-columns: 5fr 7fr; }
+      .hero-art { min-height: 560px; }
+      .project-spread { grid-template-columns: 1fr; }
+      .project-spread:nth-child(odd) .project-visual,
+      .project-spread:nth-child(odd) .project-copy { order: initial; }
+      .project-visual { min-height: 390px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .capabilities { grid-template-columns: 1fr 1fr; }
+      .career-layout { grid-template-columns: 1fr; }
+      .career-aside { position: static; }
+    }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 126px; }
+      .nav { min-height: 0; flex-direction: column; align-items: stretch; gap: 0; padding-top: 12px; }
+      .brand { min-height: 38px; display: flex; align-items: center; justify-content: center; }
+      .nav-links { justify-content: center; flex-wrap: wrap; border-top: 1px solid var(--line); }
+      .nav-links a { padding-inline: 9px; }
+      .nav-links .nav-cta { margin-left: 0; background: transparent; color: var(--accent); }
+      .nav-links .nav-cta:hover { background: transparent; color: var(--ink); }
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 34px; }
+      .hero-art { min-height: 430px; order: 2; }
+      .hero-copy { order: 1; }
+      .hero-bottom { padding-top: 34px; }
+      .confidence span + span::before { margin-right: 10px; }
+      .confidence { gap: 8px 10px; }
+      .artifact-core { inset: 25% 10% auto; }
+      .index-row { grid-template-columns: 42px 1fr; padding-block: 14px; }
+      .index-row > :last-child { display: none; }
+      .project-visual { min-height: 310px; }
+      .prompt-window { inset: 23% 5% 8%; }
+      .prompt-window div { padding: 12px; font-size: .62rem; }
+      .skill-stage { min-height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding-block: 14px; }
+      .skill-word { position: static; min-height: 110px; padding: 18px 8px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--line); }
+      .skill-word:nth-child(odd) { border-right: 1px solid var(--line); }
+      .capabilities { grid-template-columns: 1fr; }
+      .capability { min-height: 220px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .contact-links { grid-template-columns: 1fr; }
+      .footer-inner { min-height: 120px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; }
+    }
+
+    @media (max-width: 420px) {
+      .display { font-size: clamp(2.75rem, 12.8vw, 3rem); }
+      .contact h2 { font-size: clamp(3rem, 13vw, 3.25rem); }
+      .hero-actions, .contact-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .hero-art { min-height: 390px; }
+      .project-visual { min-height: 280px; }
+      .meta-line { grid-template-columns: 96px 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">跳到主要內容</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="主要導覽">
+      <a class="brand" href="#top" aria-label="魏路個人網站首頁">WEI LU <span>/ AI ENGINEER</span></a>
+      <div class="nav-links">
+        <a href="#work">專案</a>
+        <a href="#about">關於</a>
+        <a href="#skills">技能</a>
+        <a href="#experience">經歷</a>
+        <a class="nav-cta" href="#contact">聯絡 Wei</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-art" role="img" aria-label="由網格、程式碼與 AI 字樣組成的抽象技術視覺">
+        <div class="artifact-top"><span>System / Research</span><span>Taipei</span></div>
+        <div class="artifact-core" aria-hidden="true">AI<span>×</span>BE</div>
+        <div class="artifact-code" aria-hidden="true"><b>01</b> retrieve(context)<br><b>02</b> validate(schema)<br><b>03</b> ship(reliable_system)</div>
+        <div class="artifact-bottom"><span>Python · RAG · FastAPI</span><span>2026</span></div>
+      </div>
+
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">AI / Backend Engineer</p>
+          <h1 id="hero-title" class="display">把複雜技術<br><span>做成可靠系統。</span></h1>
+          <p class="hero-summary">我是魏路，資訊工程碩士。專注 Python、RAG 與後端工程，擅長把研究概念整理成可測試、可追蹤、可協作的產品流程。</p>
+        </div>
+        <div class="hero-bottom">
+          <div class="confidence" aria-label="個人背景摘要">
+            <span>台北</span><span>資訊工程碩士</span><span>AI × Backend</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button" href="#contact">聯絡 Wei
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </a>
+            <a class="button button--ghost" href="wei_lu_generic_chinese_resume.pdf" download>下載 PDF 履歷
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 16h12" stroke="currentColor" stroke-width="1.8"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><span>SELECTED WORK</span></div>
+
+    <section id="work" class="section wrap" aria-labelledby="work-title">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">01 / Selected work</p>
+          <h2 id="work-title">從問題定義，<br>一路做到驗證。</h2>
+        </div>
+        <p class="section-lede">三個專案涵蓋知識檢索、資料分析與開發者工具。每一項都從真實限制出發：權限、資料規律、版本一致性與可觀測性。</p>
+      </div>
+
+      <div class="project-index" aria-label="專案索引" data-reveal>
+        <p class="index-label">Project index</p>
+        <div class="index-row"><span>01</span><strong>技術手冊 RAG 聊天機器人</strong><span>RAG / RBAC</span></div>
+        <div class="index-row"><span>02</span><strong>音樂序列預測</strong><span>DATA / N-GRAM</span></div>
+        <div class="index-row"><span>03</span><strong>Prompt 測試平台</strong><span>FASTAPI / LLMOPS</span></div>
+      </div>
+
+      <article class="project-spread" data-reveal>
+        <div class="project-visual project-visual--rag" data-number="01" role="img" aria-label="技術手冊 RAG 聊天機器人的抽象資料檢索視覺">
+          <span class="visual-label">QUERY → RETRIEVE → PERMISSION → ANSWER</span>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">TSMC Hackathon / Team lead</p>
+          <h3>技術手冊 RAG<br>聊天機器人</h3>
+          <p>帶領 4 人團隊，以 LangChain、Hugging Face 與向量資料庫完成技術手冊語意搜尋；將 Discord 身分組映射至文件權限，同步記錄對話、時間戳與回饋，讓後續異常分析有跡可循。</p>
+          <dl class="meta-list">
+            <div class="meta-line"><dt>角色</dt><dd>組長／RAG 與報告整合</dd></div>
+            <div class="meta-line"><dt>技術</dt><dd>Python、LangChain、Hugging Face、JavaScript</dd></div>
+            <div class="meta-line"><dt>重點</dt><dd>語意檢索、角色權限控管、互動紀錄</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project-spread" data-reveal>
+        <div class="project-visual project-visual--music" data-number="02" role="img" aria-label="以高低不一的資料長條呈現音樂序列分析">
+          <span class="visual-label">570K RECORDS / NEXT 3 SONGS</span>
+          <span class="visual-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">KKCompany Music Challenge</p>
+          <h3>音樂序列<br>預測</h3>
+          <p>分析 570,000 筆歌曲紀錄，以 N-gram 預測使用者接下來三首歌；辨識重複資料背後的系統推薦規律，並把規律轉化為預測訊號。與隊友從 183 組參賽隊伍中進入前 10 名。</p>
+          <dl class="meta-list">
+            <div class="meta-line"><dt>角色</dt><dd>資料分析與簡報／2 人團隊</dd></div>
+            <div class="meta-line"><dt>方法</dt><dd>Pandas、NumPy、N-gram</dd></div>
+            <div class="meta-line"><dt>成果</dt><dd>183 組參賽隊伍前 10 名</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project-spread" data-reveal>
+        <div class="project-visual project-visual--prompt" data-number="03" role="img" aria-label="分欄介面象徵 Prompt 版本比較與結構化測試">
+          <span class="visual-label">VERSIONED INPUT / TRACEABLE OUTPUT</span>
+          <div class="prompt-window" aria-hidden="true">
+            <div><b>PROMPT / V.03</b>persona: analyst<br>schema: strict<br>stream: true</div>
+            <div><b>TRACE / 0091</b>status: valid<br>latency: logged<br>output: parsed</div>
+          </div>
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow">Independent project</p>
+          <h3>Prompt<br>測試平台</h3>
+          <p>建立 CLI／FastAPI 測試平台，支援對話歷史與串流回應；透過 Prompt 與 Persona 版本控制、Pydantic 結構驗證及 LangSmith 追蹤，讓 LLM 測試結果更容易重現與比較。</p>
+          <dl class="meta-list">
+            <div class="meta-line"><dt>角色</dt><dd>獨立開發</dd></div>
+            <div class="meta-line"><dt>技術</dt><dd>FastAPI、Pydantic、LangSmith</dd></div>
+            <div class="meta-line"><dt>重點</dt><dd>版本控制、串流回應、Schema validation</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">02 / About</p>
+            <h2 id="about-title">研究的嚴謹，<br><span>工程的節奏。</span></h2>
+          </div>
+          <p class="section-lede">我在研究中練習拆解假設，在專案裡學會面對權限、資料品質與協作成本。兩者共同塑造我的工作方式：先釐清，再實作，最後留下能被驗證的結果。</p>
+        </div>
+
+        <div class="about-grid" data-reveal>
+          <p class="about-statement">我喜歡站在模型、資料與產品需求的交界，把「可以跑」推進成「能理解、能維護」。</p>
+          <div class="about-copy">
+            <p>在國立中興大學資訊工程學系攻讀碩士期間，我研究同態加密、量子計算與量子機器學習，也參與量子資訊安全課程教學與教材編排。這段經驗讓我熟悉從論文假設、形式分析到實驗重現的完整路徑。</p>
+            <p>專案工作則把這套思考帶到工程現場：面對技術手冊的檢索與權限、歌曲紀錄中的推薦規律，或 LLM 測試的版本一致性，我會先找出真正影響可靠度的環節，再選擇足夠、清楚的實作方式。</p>
+            <div class="about-note">CURRENT FOCUS → RAG SYSTEMS / BACKEND QUALITY / EVALUATION WORKFLOW</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">03 / Skills</p>
+            <h2 id="skills-title">我能把哪些能力<br>帶進團隊？</h2>
+          </div>
+          <p class="section-lede">從資料處理、模型應用到 API 設計與品質追蹤，能力組合以可落地的 AI 系統為核心。</p>
+        </div>
+
+        <div class="skill-stage" aria-label="主要技術能力" data-reveal>
+          <span class="skill-word"><small>LANGUAGE</small>Python</span>
+          <span class="skill-word"><small>AI SYSTEM</small>RAG</span>
+          <span class="skill-word"><small>BACKEND</small>FastAPI</span>
+          <span class="skill-word"><small>VALIDATION</small>Pydantic</span>
+          <span class="skill-word"><small>ML</small>PyTorch</span>
+          <span class="skill-word"><small>WORKFLOW</small>LangSmith</span>
+        </div>
+
+        <div class="capabilities" data-reveal>
+          <article class="capability">
+            <span>01 / AI APPLICATION</span>
+            <h3>知識檢索與 LLM 工作流</h3>
+            <p>RAG、LangChain、Hugging Face、向量資料庫與 Prompt version control。</p>
+          </article>
+          <article class="capability">
+            <span>02 / DATA & ML</span>
+            <h3>資料分析與模型實驗</h3>
+            <p>Pandas、NumPy、N-gram、PyTorch、自注意力與 IBM QNN framework。</p>
+          </article>
+          <article class="capability">
+            <span>03 / BACKEND</span>
+            <h3>API、驗證與權限</h3>
+            <p>FastAPI、REST API、Pydantic、Schema validation 與 RBAC。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="wrap career-layout">
+        <div class="career-aside" data-reveal>
+          <p class="eyebrow">04 / Experience</p>
+          <h2 id="experience-title">經歷與<br>學習軌跡。</h2>
+          <p>從資訊工程基礎，到量子資訊研究，再回到 AI 應用與後端系統。</p>
+        </div>
+
+        <div class="timeline" data-reveal>
+          <article class="timeline-item">
+            <div class="timeline-date">2024.01 — 2025.05</div>
+            <div>
+              <h3>研究助理 <span>／國立中興大學</span></h3>
+              <p>負責量子資訊安全課程教學與教材編排；研究同態加密、量子計算與量子機器學習，並重現 Grover 搜尋式量子學習論文實驗。</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2023.09 — 2025.06</div>
+            <div>
+              <h3>資訊工程學系碩士 <span>／國立中興大學</span></h3>
+              <p>碩士論文：Efficient Quantum Private Comparison with a Blind Third Party；並以 PyTorch 實作自注意力與推導反向傳播。</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2026</div>
+            <div>
+              <h3>研究論文發表 <span>／Chinese Journal of Physics 101</span></h3>
+              <p>共同作者，參與形式分析、驗證與初稿撰寫。DOI：<a href="https://doi.org/10.1016/j.cjph.2026.03.017" rel="noopener noreferrer">10.1016/j.cjph.2026.03.017</a></p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2017.09 — 2021.06</div>
+            <div>
+              <h3>資訊工程學系學士 <span>／淡江大學</span></h3>
+              <p>完成資訊工程核心訓練，建立程式設計、資料結構、資料庫與系統基礎。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap" data-reveal>
+        <p class="eyebrow">05 / Contact</p>
+        <h2 id="contact-title">一起把下一個<br>問題做清楚。</h2>
+        <p class="contact-intro">如果你正在尋找能銜接 AI 應用、資料處理與後端品質的工程夥伴，歡迎來信交流職缺與團隊挑戰。</p>
+        <div class="contact-actions">
+          <a class="button" href="mailto:mederediary@outlook.com?subject=Job%20Opportunity%20for%20Wei%20Lu">聯絡 Wei
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M3 5h14v10H3zM3.5 6l6.5 5 6.5-5" stroke="currentColor" stroke-width="1.7"/></svg>
+          </a>
+          <a class="button button--ghost" href="wei_lu_generic_chinese_resume.pdf" download>下載 PDF 履歷
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 16h12" stroke="currentColor" stroke-width="1.8"/></svg>
+          </a>
+        </div>
+
+        <div class="contact-links">
+          <div><span>Email</span><a href="mailto:mederediary@outlook.com">mederediary@outlook.com</a></div>
+          <div><span>LinkedIn</span><a href="https://linkedin.com/in/weiweilulu" rel="noopener noreferrer">linkedin.com/in/weiweilulu</a></div>
+          <div><span>GitHub</span><a href="https://github.com/Weiqd7779" rel="noopener noreferrer">github.com/Weiqd7779</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <p>© <span id="year"></span> WEI LU. BUILT FOR GOOD CONVERSATIONS.</p>
+      <a class="back-top" href="#top">回到頂端 ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nativeScrollAnimation = CSS.supports('animation-timeline: view()');
+
+    if (!reducedMotion && !nativeScrollAnimation) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+
+      document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll('[data-reveal]').forEach((element) => element.classList.add('is-in'));
+    }
+  </script>
+</body>
+</html>
